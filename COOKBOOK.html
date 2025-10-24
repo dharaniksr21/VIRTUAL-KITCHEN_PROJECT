@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Virtual Kitchen</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff7e6;
+      text-align: center;
+    }
+    h1 {
+      color: #ff6600;
+    }
+    input {
+      padding: 8px;
+      width: 200px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 8px 12px;
+      background-color: #ff6600;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e65c00;
+    }
+    .recipe {
+      margin-top: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+      padding: 15px;
+      width: 60%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍳 Virtual Kitchen</h1>
+  <p>Enter an ingredient to find a recipe:</p>
+
+  <input type="text" id="ingredient" placeholder="e.g., rice, egg, tomato">
+  <button onclick="findRecipe()">Search</button>
+
+  <div id="result"></div>
+
+  <script>
+    function findRecipe() {
+      const ingredient = document.getElementById('ingredient').value.toLowerCase();
+      const resultDiv = document.getElementById('result');
+
+      const recipes = {
+        "rice": {
+          name: "Tomato Rice",
+          steps: "Cook rice, fry tomato and onion, mix well, and serve hot."
+        },
+        "egg": {
+          name: "Egg Curry",
+          steps: "Boil eggs, make onion-tomato curry, add eggs, and cook for 5 minutes."
+        },
+        "bread": {
+          name: "Bread Sandwich",
+          steps: "Toast bread, add veggies and sauce, make sandwich, and serve."
+        },
+        "noodle": {
+          name: "Veg Noodles",
+          steps: "Boil noodles, fry vegetables, mix with sauces, and serve hot."
+        }
+      };
+
+      if (recipes[ingredient]) {
+        resultDiv.innerHTML = `
+          <div class="recipe">
+            <h2>${recipes[ingredient].name}</h2>
+            <p><b>Steps:</b> ${recipes[ingredient].steps}</p>
+          </div>
+        `;
+      } else {
+        resultDiv.innerHTML = `<p style="color:red;">No recipe found for "${ingredient}". Try another!</p>`;
+      }
+    }
+  </script>
+</body>
+</html>
